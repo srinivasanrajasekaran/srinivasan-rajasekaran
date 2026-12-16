@@ -184,9 +184,6 @@
   .theme-btn .sun { display: none; }
   [data-theme="dark"] .theme-btn .sun { display: block; }
   [data-theme="dark"] .theme-btn .moon { display: none; }
-  .i-play { display: none; }
-  [data-motion="paused"] .i-play { display: block; }
-  [data-motion="paused"] .i-pause { display: none; }
   .nav-cta {
     display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; flex: none;
     background: var(--ink); color: var(--bg); font-size: .88rem; font-weight: 600; transition: opacity .2s;
@@ -515,10 +512,6 @@
   .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 8px 0 48px; font-size: .86rem; color: var(--ink-3); }
   .foot a:hover { color: var(--ink); }
 
-  /* ---------- Motion controls ---------- */
-  [data-motion="paused"] .fluid span, [data-motion="paused"] .orb, [data-motion="paused"] .orb-ring, [data-motion="paused"] .float,
-  [data-motion="paused"] .pulse, [data-motion="paused"] .flow-line i, [data-motion="paused"] .cta-fluid span { animation-play-state: paused; }
-
   /* ---------- Responsive ---------- */
   @media (max-width: 1060px) {
     .nav-links a { padding: 8px 10px; }
@@ -653,10 +646,6 @@
     <li><a href="#skills">Toolkit</a></li>
   </ul>
   <div class="nav-actions">
-    <button class="icon-btn" type="button" data-motion-toggle aria-label="Pause animations">
-      <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
-      <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-    </button>
     <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch color theme">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -1124,19 +1113,6 @@
     }).catch(function () {});
     vt.finished.then(function () { root.classList.remove('vt-lock'); }, function () { root.classList.remove('vt-lock'); });
   });
-
-  /* ---------- Motion: one pause control for everything that keeps moving ---------- */
-  var motionPaused = reduce;
-  function setMotion(p) {
-    motionPaused = p;
-    if (p) root.setAttribute('data-motion', 'paused'); else root.removeAttribute('data-motion');
-    each('[data-motion-toggle]', function (b) {
-      b.setAttribute('aria-label', p ? 'Play animations' : 'Pause animations');
-      var l = b.querySelector('.mt-label'); if (l) l.textContent = p ? 'Play' : 'Pause';
-    });
-  }
-  setMotion(motionPaused);
-  each('[data-motion-toggle]', function (b) { b.addEventListener('click', function () { setMotion(!motionPaused); }); });
 
   /* ---------- Count-up numbers ---------- */
   function countUp(el, from, to, dec, dur) {
