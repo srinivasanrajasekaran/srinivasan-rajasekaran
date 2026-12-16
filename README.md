@@ -8,6 +8,8 @@ A single-page, dependency-free resume site (plain HTML, CSS and JS, no build ste
 | `Srinivasan_Rajasekaran_Resume.pdf` | Downloadable resume (ATS-friendly, 2 pages) |
 | `Srinivasan_Rajasekaran_Resume.docx` | Word version of the resume |
 | `resume-source/resume.html` | Source the PDF is printed from (not deployed) |
+| `og.png` | 1200×630 link-preview image (LinkedIn, Slack, X) |
+| `resume-source/og.html` | Source of `og.png`; rebuild steps are in its header comment (not deployed) |
 
 ## Edit and publish
 1. Edit `index.html` (text lives right in the markup).
