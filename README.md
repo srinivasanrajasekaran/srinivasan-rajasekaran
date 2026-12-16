@@ -22,3 +22,9 @@ Edit `resume-source/resume.html`, then from that folder:
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --print-to-pdf=../Srinivasan_Rajasekaran_Resume.pdf resume.html
 ```
+
+## Visitor analytics
+Vercel Web Analytics is enabled on the project and loaded from `/_vercel/insights/script.js`
+(skipped on localhost). See visitors, page views, referrers, countries and devices under
+**Vercel → srinivasan-rajasekaran → Analytics**. The Hobby plan includes 50,000 events a month;
+custom events (such as counting resume downloads) need a Pro team.
