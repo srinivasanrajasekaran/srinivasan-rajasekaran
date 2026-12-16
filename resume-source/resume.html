@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Srinivasan Rajasekaran – Resume</title>
+<!--
+  Source for ../Srinivasan_Rajasekaran_Resume.pdf
+  ATS-friendly: one column, standard headings, real text, contact details in the body (no header/footer).
+  Rebuild the PDF after editing (run from this folder):
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+    --print-to-pdf=../Srinivasan_Rajasekaran_Resume.pdf resume.html
+-->
+<style>
+  @page { size: Letter; margin: 0.5in 0.6in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Calibri, Carlito, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 10.2pt; line-height: 1.36; color: #16181d;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: #1d4ed8; text-decoration: none; }
+  header { text-align: center; padding-bottom: 8pt; border-bottom: 2pt solid #0f766e; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 20pt; font-weight: 700; letter-spacing: 1.6pt; }
+  .contact { margin-top: 4pt; font-size: 9.6pt; color: #333; }
+  .sep { color: #9aa3ad; margin: 0 6pt; }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif; font-size: 10.8pt; font-weight: 700; letter-spacing: 1.2pt;
+    text-transform: uppercase; color: #0f766e; margin: 12pt 0 5pt; padding-bottom: 2pt; border-bottom: .75pt solid #d5dbe1;
+  }
+  .skills { list-style: none; }
+  .skills li { margin: 1.6pt 0; }
+  .job { margin-top: 8pt; break-inside: avoid; }
+  .job:first-of-type { margin-top: 2pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .company { font-weight: 700; }
+  .dates { font-weight: 600; color: #333; white-space: nowrap; }
+  .title { font-style: italic; color: #2b2f36; margin-top: 1pt; }
+  ul.points { margin: 3pt 0 0 14pt; }
+  ul.points li { margin: 2pt 0; padding-left: 2pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SRINIVASAN RAJASEKARAN</h1>
+  <p class="contact">Sunnyvale, CA<span class="sep">|</span><a href="mailto:rsrinivasang@gmail.com">rsrinivasang@gmail.com</a><span class="sep">|</span><a href="https://www.linkedin.com/in/srinivasan-rajasekaran-3a5594102">linkedin.com/in/srinivasan-rajasekaran-3a5594102</a></p>
+</header>
+
+<section>
+  <h2>Professional Summary</h2>
+  <p>AI engineer with 8+ years of experience in production data systems, now shipping LLM applications end to end. At BMC Helix, led a RAG documentation assistant from hybrid retrieval design through deployment on the customer-facing documentation portal, reducing support query resolution time by 40%. Hands-on with agentic prompt design, tool use, MCP, hybrid vector search (dense + sparse), and embedding AI features into enterprise web applications. Deep SQL Server and PostgreSQL foundations, with gains such as UI load time cut from 10 seconds to 50 milliseconds; background in IT consulting and financial services.</p>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <ul class="skills">
+    <li><b>Languages:</b> Python, SQL, T-SQL</li>
+    <li><b>GenAI &amp; Agents:</b> Claude / Anthropic API, OpenAI, Ollama, Google AI Studio, RAG, Hybrid Search (dense + SPLADE sparse), Qdrant, Prompt Engineering &amp; Prompt Caching, Tool Use, MCP</li>
+    <li><b>Databases:</b> SQL Server, PostgreSQL, MySQL, Azure SQL, AWS RDS, ClickHouse, DynamoDB</li>
+    <li><b>Web &amp; Deployment:</b> nginx (reverse proxy), REST APIs, Selenium</li>
+    <li><b>Cloud:</b> Azure, AWS, OCI &amp; GCP</li>
+    <li><b>BI &amp; Monitoring:</b> Power BI, SSRS, Grafana</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+
+  <div class="job">
+    <div class="row"><span class="company">BMC Helix, Santa Clara, CA</span><span class="dates">Feb 2025 – Present</span></div>
+    <div class="title">Product Developer 2</div>
+    <ul class="points">
+      <li>Led end-to-end development of a production RAG documentation assistant embedded on the customer-facing documentation portal, reducing support query resolution time by 40%.</li>
+      <li>Built hybrid retrieval in Qdrant (dense bge-base + SPLADE sparse, fused ranking) over ~780K chunks, with ingestion pipelines indexing thousands of enterprise knowledge pages.</li>
+      <li>Redesigned the assistant's system prompt so the model selects its own retrieval tools and depth, and restructured it to maximize prompt caching across users.</li>
+      <li>Profiled end-to-end latency, separating vector search (~5 ms server-side) from embedding, payload and application costs.</li>
+      <li>Shipped the assistant as an embeddable chat widget, resolving cross-domain embedding, authentication and nginx reverse-proxy issues in production.</li>
+      <li>Built Python automation (Selenium, REST API crawlers into PostgreSQL) for bulk documentation updates and event-data ingestion.</li>
+      <li>Designed automated data pipelines with retry logic, structured logging and Grafana monitoring; optimized SQL queries and stored procedures for up to 50% faster execution and 30% fewer manual interventions.</li>
+      <li>Built product analytics dashboards on feature adoption and engagement to guide roadmap priorities.</li>
+      <li>Conduct technical interviews and provide hiring assessments for engineering candidates.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="row"><span class="company">Alphastream Technologies, Bengaluru, India</span><span class="dates">Jul 2024 – Feb 2025</span></div>
+    <div class="title">Senior Data Engineer</div>
+    <ul class="points">
+      <li>Led migration of SQL Server artifacts to PostgreSQL, improving cross-platform compatibility across product lines.</li>
+      <li>Built ETL pipelines and data warehousing solutions consolidating multi-source data, improving accuracy and reducing processing time by 50%.</li>
+      <li>Developed data models that cut redundancy by 25% and improved query performance, with Power BI dashboards for real-time product insights.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="row"><span class="company">Credit Agricole CIB, Singapore</span><span class="dates">Sep 2023 – Jun 2024</span></div>
+    <div class="title">SQL Developer</div>
+    <ul class="points">
+      <li>Designed and optimized complex SQL objects (views, stored procedures, functions) for banking and financial data at scale.</li>
+      <li>Built validation scripts and partnered with business stakeholders to translate requirements into efficient SQL logic with robust error handling and query optimization.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="row"><span class="company">Alphastream Technologies, Bengaluru, India</span><span class="dates">Jun 2022 – Sep 2023</span></div>
+    <div class="title">Data Engineer</div>
+    <ul class="points">
+      <li>Engineered high-performance stored procedures that reduced UI load time from 10 seconds to 50 milliseconds.</li>
+      <li>Automated data validation workflows, reducing manual intervention by 90% and improving accuracy.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="row"><span class="company">RheinBrucke IT Consulting, Chennai, India</span><span class="dates">Feb 2018 – May 2022</span></div>
+    <div class="title">Senior Software Engineer</div>
+    <ul class="points">
+      <li>Worked directly with client stakeholders to gather requirements and translate them into ETL, reporting and database solutions.</li>
+      <li>Designed ETL processes parsing large XML datasets into structured SQL tables; built SSRS and Power BI dashboards with drill-through capabilities; tuned large-scale SQL Server databases for query efficiency.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="row"><span><b>Bachelor of Engineering (B.E.), Computer Science Engineering</b>, Anna University, Chennai, India</span><span class="dates">May 2017</span></div>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <p><i>Smart vehicles with everything</i>, 2016 2nd International Conference on Contemporary Computing and Informatics (IC3I), IEEE, 2016.</p>
+</section>
+
+</body>
+</html>
